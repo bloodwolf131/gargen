@@ -1,0 +1,2 @@
+import { useSelector } from 'react-redux'; import CategoryCard from '../../components/CategoryCard'; import styles from './styles.module.css';
+export default function CategoriesPage(){const cats=useSelector(s=>s.products.categories);return <div className="container"><div className="page-top"><p className="muted">Найдите нужный раздел</p><h1 className="page-title">Категории</h1></div><div className={styles.grid}>{cats.map(c=><CategoryCard key={c.id} category={c}/>)}</div></div>}

@@ -1,0 +1,4 @@
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'; import { getProducts, getCategories } from '../../api/shopApi';
+export const fetchCatalog=createAsyncThunk('products/fetchCatalog', async()=>{const [products,categories]=await Promise.all([getProducts(),getCategories()]);return {products,categories};});
+const slice=createSlice({name:'products',initialState:{items:[],categories:[],loading:false,error:null,loaded:false},reducers:{},extraReducers:b=>b.addCase(fetchCatalog.pending,s=>{s.loading=true;s.error=null;}).addCase(fetchCatalog.fulfilled,(s,a)=>{s.loading=false;s.loaded=true;s.items=a.payload.products;s.categories=a.payload.categories;}).addCase(fetchCatalog.rejected,(s,a)=>{s.loading=false;s.loaded=true;s.error=a.error.message;})});
+export default slice.reducer;

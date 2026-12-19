@@ -1,0 +1,1 @@
+ .toolbar{display:flex;gap:12px;align-items:center;margin:5px 0 22px}.toolbar input{max-width:420px}.toolbar select{max-width:230px}.toolbar span{font-size:12px;margin-left:auto}@media(max-width:600px){.toolbar{flex-wrap:wrap}.toolbar input,.toolbar select{max-width:none;width:100%}.toolbar span{margin-left:0}}
